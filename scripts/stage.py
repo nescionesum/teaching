@@ -52,6 +52,13 @@ def base_path() -> str:
     path = url.split("/", 1)[1] if "/" in url else ""
     return ("/" + path.strip("/")) if path else ""
 
+def site_url() -> str:
+    """'https://nescionesum.github.io/teaching' from baseUrl in quartz.config.yaml."""
+    cfg = (SITE / "quartz.config.yaml").read_text()
+    m = re.search(r"^\s*baseUrl:\s*([^\s#]+)", cfg, re.M)
+    url = m.group(1).strip("\"'").rstrip("/") if m else ""
+    return url if url.startswith("http") else "https://" + url
+
 def is_published(text: str) -> bool:
     m = FM_RE.match(text)
     return bool(m and PUB_RE.search(m.group(1)))
@@ -178,8 +185,10 @@ def main():
         slug = slidegen.build_deck(p, t, safe_index, deck_root, back_url=f"{base}/{slidegen.quartz_slug(rel)}")
         out = unlink_unpublished(t, published_names)
         if slug:
-            btn = (f'<a class="present-btn" href="{base}/static/slides/{slug}/">'
-                   f'&#9654; Present slides</a>\n\n')
+            # Full https URL so Quartz does not rewrite it as an internal note link,
+            # and data-router-ignore so Quartz's in-page navigation lets the browser load it.
+            btn = (f'<a class="present-btn" href="{site_url()}/static/slides/{slug}/" '
+                   f'data-router-ignore data-no-popover>&#9654; Present slides</a>\n\n')
             out = re.sub(r"^(#{1,2}\s+Teach\s*)$", btn + r"\1", out, count=1, flags=re.M | re.I)
             print(f"  slides: {rel} -> /static/slides/{slug}/")
         dest = content / rel

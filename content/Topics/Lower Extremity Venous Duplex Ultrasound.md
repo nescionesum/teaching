@@ -36,7 +36,7 @@ publish: "true"
 # Links
 1. EM Ottawa - Mastery of DVT PoCUS
 
-<a class="present-btn" href="/teaching/static/slides/lower-extremity-venous-duplex-ultrasound/">&#9654; Present slides</a>
+<a class="present-btn" href="https://nescionesum.github.io/teaching/static/slides/lower-extremity-venous-duplex-ultrasound/" data-router-ignore data-no-popover>&#9654; Present slides</a>
 
 # Teach
 ### Is there a proximal DVT?
