@@ -16,6 +16,10 @@ import slides as slidegen
 
 SITE = Path(__file__).resolve().parent.parent
 BLOCKED = {"private", "daily notes", "hermes-automation", "templates"}
+# Source documents (journal PDFs, Office files, recordings) are never published,
+# even if a published note links to them.
+NEVER_PUBLISH_EXT = {".pdf", ".doc", ".docx", ".ppt", ".pptx", ".xls", ".xlsx", ".epub",
+                     ".m4a", ".mp3", ".wav", ".mp4", ".mov", ".zip"}
 DEFAULT_VAULT = Path.home() / "SynologyDrive/Academic/Obsidian"
 
 FM_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
@@ -149,6 +153,8 @@ def main():
                             break
                     else:
                         warnings.append(f"{rel}: links to unpublished note (shown as plain text): {c.stem}")
+            elif c.suffix.lower() in NEVER_PUBLISH_EXT:
+                warnings.append(f"{rel}: not publishing {c.suffix} file (source documents stay private): {c.name}")
             else:
                 assets.add(c)
 

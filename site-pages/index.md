@@ -13,3 +13,4 @@ publish: true
 
 - [Acid-Base Calculator](https://nescionesum.github.io/acid-base-calculator/): Stewart and traditional acid-base workup with a copyable ED course note
 - [Echo Note](https://nescionesum.github.io/echo-note/): turns the POCUS echo worksheet into a copyable note
+- [Clinical Notes](https://publish.obsidian.md/vamsi): broader reference notes from my Obsidian vault
