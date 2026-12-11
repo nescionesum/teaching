@@ -23,30 +23,30 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
-      code: IBM Plex Mono
+      header: Inter Tight
+      body: Inter
+      code: JetBrains Mono
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#727272"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#587971"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#fbfbf9"
+        lightgray: "#e4e7eb"
+        gray: "#8a94a0"
+        darkgray: "#3d4752"
+        dark: "#18212b"
+        secondary: "#0e6b6b"
+        tertiary: "#c2560c"
+        highlight: rgba(14, 107, 107, 0.08)
+        textHighlight: "#ffe58a88"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#7f7f7f"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#111417"
+        lightgray: "#2a3038"
+        gray: "#6b7683"
+        darkgray: "#cfd6dd"
+        dark: "#eef1f4"
+        secondary: "#5cc8c2"
+        tertiary: "#f0a04b"
+        highlight: rgba(92, 200, 194, 0.10)
+        textHighlight: "#b38f0088"
   links:
     markdownLinkResolution: shortest
   contentIndex:
@@ -114,7 +114,7 @@ plugins:
     enabled: false
     order: 92
   - source: "@quartz-themes/core"
-    enabled: true
+    enabled: false
     options:
       theme: default
       mode: both

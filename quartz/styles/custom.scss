@@ -1,3 +1,122 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// ---------- Global polish ----------
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+article {
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.01em;
+}
+
+article h2 {
+  margin-top: 2.2rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--lightgray);
+}
+
+article img {
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+  background: #fff;
+  max-width: 100%;
+}
+
+// Tables: readable on phones, zebra rows
+.table-container {
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+}
+article table {
+  border-collapse: collapse;
+  font-size: 0.95em;
+  th {
+    background: var(--highlight);
+    text-align: left;
+  }
+  td, th {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--lightgray);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background: color-mix(in srgb, var(--lightgray) 25%, transparent);
+  }
+}
+
+// Bold numbers (sens/spec etc.) stand out
+article strong {
+  color: var(--dark);
+}
+
+// Callouts: softer, rounded
+.callout {
+  border-radius: 10px;
+}
+
+// ---------- Home page ----------
+body[data-slug="index"] {
+  .article-title {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .hero-sub {
+    font-size: 1.12rem;
+    color: var(--darkgray);
+    max-width: 38rem;
+    margin-top: 0.2rem;
+  }
+
+  // Topic and tool lists become cards
+  h2#topics + ul,
+  h2#tools + ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.9rem;
+
+    li {
+      margin: 0;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--lightgray);
+      border-radius: 12px;
+      background: var(--light);
+      color: var(--darkgray);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+
+      &:hover {
+        border-color: var(--secondary);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      }
+
+      a {
+        display: block;
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+        background: none;
+        color: var(--secondary);
+      }
+    }
+  }
+
+  h2#tools + ul li {
+    border-left: 4px solid var(--tertiary);
+    a { color: var(--tertiary); }
+  }
+
+  h2#topics + ul li {
+    border-left: 4px solid var(--secondary);
+  }
+}

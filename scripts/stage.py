@@ -144,6 +144,18 @@ def main():
     if content.exists():
         shutil.rmtree(content)
     shutil.copytree(SITE / "site-pages", content)
+    # Fill the home page topic list automatically from the published notes.
+    idx = content / "index.md"
+    if idx.exists():
+        items = []
+        for p, t in sorted(notes, key=lambda x: x[0].stem.lower()):
+            m = FM_RE.match(t)
+            desc = ""
+            if m:
+                d = re.search(r'^description:\s*["\']?(.+?)["\']?\s*$', m.group(1), re.M)
+                desc = d.group(1) if d else ""
+            items.append(f"- [[{p.stem}]]" + (f": {desc}" if desc else ""))
+        idx.write_text(idx.read_text().replace("<!-- TOPICS -->", "\n".join(items) or "No topics published yet."))
     for p, t in notes:
         dest = content / p.relative_to(vault)
         dest.parent.mkdir(parents=True, exist_ok=True)
