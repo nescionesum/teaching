@@ -52,6 +52,23 @@ def base_path() -> str:
     path = url.split("/", 1)[1] if "/" in url else ""
     return ("/" + path.strip("/")) if path else ""
 
+def collapse_teach(text: str) -> str:
+    """On the topic page, turn the Teach section into a callout that starts closed.
+    The vault note is unchanged; the slide deck is built from the original text."""
+    m = re.search(r"^(#{1,2})\s+Teach\s*$", text, re.M | re.I)
+    if not m:
+        return text
+    level = len(m.group(1))
+    rest = text[m.end():]
+    end = re.search(r"^(#{1,%d}\s|#{1,3}\s+References\s*$)" % level, rest, re.M | re.I)
+    body = rest[: end.start()] if end else rest
+    after = rest[end.start():] if end else ""
+    lines = body.strip("\n").splitlines()
+    callout = "> [!abstract]- Teaching slides (outline)\n" + "\n".join(
+        ("> " + ln) if ln.strip() else ">" for ln in lines)
+    return text[: m.start()] + callout + "\n\n" + after
+
+
 def site_url() -> str:
     """'https://nescionesum.github.io/teaching' from baseUrl in quartz.config.yaml."""
     cfg = (SITE / "quartz.config.yaml").read_text()
@@ -191,6 +208,7 @@ def main():
                    f'data-router-ignore data-no-popover>&#9654; Present slides</a>\n\n')
             out = re.sub(r"^(#{1,2}\s+Teach\s*)$", btn + r"\1", out, count=1, flags=re.M | re.I)
             print(f"  slides: {rel} -> /static/slides/{slug}/")
+        out = collapse_teach(out)
         dest = content / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(out, encoding="utf-8")
