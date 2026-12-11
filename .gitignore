@@ -12,3 +12,8 @@ replit.nix
 .quartz/
 quartz/cli/tui/dist/
 .turbo/
+
+# local
+__pycache__/
+*.pyc
+quartz.config.yaml.orig
