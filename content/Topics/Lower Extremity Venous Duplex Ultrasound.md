@@ -13,6 +13,7 @@ publish: "true"
 ![[Proximal Lower Extremity Venous Anatomy and Nomenclature.png]]
 
 ![[EM Ottawa - LE Venous System.png]]
+*Image: EM Ottawa*
 # Algorithm
 ![[EM Ottawa - Probability of DVT.svg]]
 # Techniques
@@ -89,6 +90,7 @@ publish: "true"
 >
 > ### Where it fits
 > ![[EM Ottawa - Probability of DVT.svg]]
+> *Image: EM Ottawa*
 > Pretest probability decides what a negative 2-point exam means.
 >
 > ---

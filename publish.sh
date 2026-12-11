@@ -8,6 +8,7 @@ python3 scripts/stage.py "$@"
 
 echo "== Test build =="
 npx quartz build
+python3 scripts/pwa_inject.py
 
 echo "== Final check: no blocked folders in output =="
 if find content public -ipath '*private*' -o -ipath '*daily notes*' -o -ipath '*hermes-automation*' | grep -q .; then

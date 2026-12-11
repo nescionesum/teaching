@@ -45,6 +45,8 @@ jobs:
         run: npx quartz plugin install
       - name: Build Quartz
         run: npx quartz build
+      - name: Make site installable (PWA)
+        run: python3 scripts/pwa_inject.py
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
