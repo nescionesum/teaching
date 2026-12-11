@@ -36,6 +36,7 @@ publish: "true"
 # Links
 1. EM Ottawa - Mastery of DVT PoCUS
 
+<a class="present-btn" href="/teaching/static/slides/lower-extremity-venous-duplex-ultrasound/">&#9654; Present slides</a>
 
 # Teach
 ### Is there a proximal DVT?
@@ -97,72 +98,6 @@ The CFV compresses fully, but you never saw the saphenous vein. Is the exam nega
 
 **No.** You haven't confirmed you're at the junction, so the femoral half of the exam is incomplete.
 
-# References
-1. Crisp JG, et al. Ann Emerg Med. 2010. https://pubmed.ncbi.nlm.nih.gov/20864215/
-2. SCCM guidelines, 2015. https://www.guidelinecentral.com/guideline/25354/
-
-## Teach
-
-### Is there a proximal DVT?
-Two compression points at the bedside answer most of it.
-- Common femoral vein at the saphenofemoral junction
-- Popliteal vein down to the trifurcation
-
----
-
-### Where to put the probe
-![[Proximal Lower Extremity Venous Anatomy and Nomenclature.png]]
-- Femoral: 1 to 2 cm above and below the saphenofemoral junction. You must see the saphenous vein.
-- Popliteal: follow it down until you see the trifurcation.
-
----
-
-### The test is compression
-- Normal: the vein walls touch completely.
-- Walls don't touch: push harder until the artery starts to deform.
-- Only call the vein noncompressible after the artery deforms.
-
----
-
-### Which exam is which
-| Exam | Coverage |
-|---|---|
-| 2-CUS | CFV around the SFJ + popliteal to the calf confluence |
-| ECUS | CFV through popliteal to the calf confluence |
-| CCUS | CFV to the ankle |
-| CDUS | CCUS + color and spectral Doppler |
-
-Ours at the bedside is 2-CUS.
-
----
-
-### Does 2-point work?
-- ED-performed: **100% sensitivity, 99% specificity** [1]
-- SCCM 2015, focused CFV + popliteal exam: **sensitivity 88%, specificity 98%** [2]
-
----
-
-### Acute or chronic?
-| Acute | Chronic |
-|---|---|
-| Deformable on compression | Stiff, barely deforms |
-| Vein dilated | Normal or small vein |
-| Smooth material | Webs, bands, thick wall |
-| Free-floating tail | Firmly stuck to the wall |
-
----
-
-### Where it fits
-![[EM Ottawa - Probability of DVT.svg]]
-Pretest probability decides what a negative 2-point exam means.
-
----
-
-### Question for you
-The CFV compresses fully, but you never saw the saphenous vein. Is the exam negative?
-
-**No.** You haven't confirmed you're at the junction, so the femoral half of the exam is incomplete.
-
-# References
+## References
 1. Crisp JG, et al. Ann Emerg Med. 2010. https://pubmed.ncbi.nlm.nih.gov/20864215/
 2. SCCM guidelines, 2015. https://www.guidelinecentral.com/guideline/25354/

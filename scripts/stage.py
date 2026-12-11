@@ -11,6 +11,8 @@ Hard rules:
 """
 import os, re, sys, shutil, argparse
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import slides as slidegen
 
 SITE = Path(__file__).resolve().parent.parent
 BLOCKED = {"private", "daily notes", "hermes-automation", "templates"}
@@ -41,6 +43,14 @@ def walk(vault: Path):
         for f in files:
             if not f.startswith("."):
                 yield Path(root) / f
+
+def base_path() -> str:
+    """'/teaching' from baseUrl 'nescionesum.github.io/teaching' in quartz.config.yaml."""
+    cfg = (SITE / "quartz.config.yaml").read_text()
+    m = re.search(r"^\s*baseUrl:\s*([^\s#]+)", cfg, re.M)
+    url = m.group(1).strip("\"'") if m else ""
+    path = url.split("/", 1)[1] if "/" in url else ""
+    return ("/" + path.strip("/")) if path else ""
 
 def is_published(text: str) -> bool:
     m = FM_RE.match(text)
@@ -156,10 +166,25 @@ def main():
                 desc = d.group(1) if d else ""
             items.append(f"- [[{p.stem}]]" + (f": {desc}" if desc else ""))
         idx.write_text(idx.read_text().replace("<!-- TOPICS -->", "\n".join(items) or "No topics published yet."))
+    # Slide decks from each note's "## Teach" section.
+    base = base_path()
+    deck_root = SITE / "quartz" / "static" / "slides"
+    if deck_root.exists():
+        shutil.rmtree(deck_root)
+    deck_root.mkdir(parents=True)
+    safe_index = {k: [c for c in v if c in assets or c.suffix.lower() != ".md"] for k, v in by_name.items()}
     for p, t in notes:
-        dest = content / p.relative_to(vault)
+        rel = p.relative_to(vault)
+        slug = slidegen.build_deck(p, t, safe_index, deck_root, back_url=f"{base}/{slidegen.quartz_slug(rel)}")
+        out = unlink_unpublished(t, published_names)
+        if slug:
+            btn = (f'<a class="present-btn" href="{base}/static/slides/{slug}/">'
+                   f'&#9654; Present slides</a>\n\n')
+            out = re.sub(r"^(#{1,2}\s+Teach\s*)$", btn + r"\1", out, count=1, flags=re.M | re.I)
+            print(f"  slides: {rel} -> /static/slides/{slug}/")
+        dest = content / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(unlink_unpublished(t, published_names), encoding="utf-8")
+        dest.write_text(out, encoding="utf-8")
     for f in sorted(assets):
         dest = content / f.relative_to(vault)
         dest.parent.mkdir(parents=True, exist_ok=True)
