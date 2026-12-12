@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Interfascial Plane Block of Shoulder · Slides</title>
+<link rel="stylesheet" href="../../reveal/reset.css">
+<link rel="stylesheet" href="../../reveal/reveal.css">
+<style>
+  :root {
+    --bg: #fbfbf9; --text: #18212b; --muted: #3d4752; --accent: #0e6b6b;
+    --accent2: #c2560c; --line: #e4e7eb; --soft: rgba(14,107,107,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111417; --text: #eef1f4; --muted: #cfd6dd; --accent: #5cc8c2;
+            --accent2: #f0a04b; --line: #2a3038; --soft: rgba(92,200,194,0.10); }
+  }
+  html, body, .reveal-viewport { background: var(--bg); }
+  .reveal {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 34px; color: var(--text); line-height: 1.4;
+  }
+  .reveal .slides { text-align: left; }
+  .reveal .slides section { padding: 0 1rem; }
+  .reveal h1, .reveal h2, .reveal h3 {
+    color: var(--accent); font-weight: 700; letter-spacing: -0.01em;
+    margin: 0 0 0.6em; line-height: 1.15;
+  }
+  .reveal h3 { font-size: 1.45em; padding-bottom: 0.25em; border-bottom: 3px solid var(--accent); display: inline-block; }
+  .reveal p, .reveal li { color: var(--text); }
+  .reveal ul, .reveal ol { margin-left: 1.1em; }
+  .reveal li { margin: 0.35em 0; }
+  .reveal strong { color: var(--accent2); }
+  .reveal a { color: var(--accent); }
+  .reveal img {
+    display: block; max-height: 40vh; max-width: 100%; margin: 0.4em 0;
+    border-radius: 12px; border: 1px solid var(--line); background: #fff;
+  }
+  .reveal table { border-collapse: collapse; font-size: 0.72em; width: 100%; margin: 0.3em 0; }
+  .reveal th { background: var(--soft); text-align: left; }
+  .reveal th, .reveal td { padding: 0.45em 0.7em; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .reveal .controls { color: var(--accent); }
+  .reveal .progress { color: var(--accent); height: 4px; }
+  .reveal .slide-number { background: transparent; color: var(--muted); font-size: 16px; }
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 16px; font: 15px/1.2 Inter, system-ui, sans-serif; color: var(--muted);
+    pointer-events: none;
+  }
+  .topbar a {
+    pointer-events: auto; color: var(--accent); text-decoration: none;
+    padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
+  }
+  .topbar .t { opacity: 0.8; max-width: 60vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Landscape screens: a slide with an image and bullets goes side by side,
+     image left, bullets right, so tall images are not shrunk to a thumbnail. */
+  @media (min-aspect-ratio: 1/1) {
+    .reveal .slides section:has(> p > img):has(> ul) {
+      display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 1.2em; align-content: start;
+    }
+    .reveal .slides section:has(> p > img):has(> ul) > h3 { grid-column: 1 / -1; justify-self: start; }
+    .reveal .slides section:has(> p > img):has(> ul) > p:has(> img) { grid-column: 1; grid-row: 2 / span 3; margin: 0; }
+    .reveal .slides section:has(> p > img):has(> ul) > :not(h3):not(p:has(> img)) { grid-column: 2; }
+    .reveal .slides section:has(> p > img):has(> ul) img { max-height: 62vh; }
+  }
+  @media (max-width: 640px) {
+    .reveal { font-size: 30px; }
+    .reveal img { max-height: 38vh; }
+    .reveal .slides section { padding-top: 2.2rem; }
+    .topbar .t { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/teaching/topics/interfascial-plane-block-of-shoulder">&larr; Full note</a><span class="t">Interfascial Plane Block of Shoulder</span></div>
+<div class="reveal"><div class="slides">
+<section data-markdown><textarea data-template>
+### What this block does
+- Local anesthetic in the plane **between deltoid and subscapularis**
+- Main target: the **axillary nerve**
+- Diaphragm-sparing alternative to the interscalene
+</textarea></section>
+<section data-markdown><textarea data-template>
+### Where on the shoulder
+![](interfascial-plane-block-where-on-shoulder.svg)
+- Supine, arm in slight external rotation
+- Linear probe, longitudinal, between **coracoid and humeral head**
+- Go slightly diagonal for a better view
+</textarea></section>
+<section data-markdown><textarea data-template>
+### What you see on the screen
+![](interfascial-plane-block-longitudinal-view.svg)
+- Deltoid superficial, subscapularis deep
+- Coracoid shadow cranial, humeral head deep and caudal
+</textarea></section>
+<section data-markdown><textarea data-template>
+### Needle and endpoint
+
+- In-plane, **cranial to caudal** <!-- .element: class="fragment" -->
+- Aspirate before injecting <!-- .element: class="fragment" -->
+- Endpoint: hydrodissection **lifts deltoid off subscapularis** <!-- .element: class="fragment" -->
+- About 20 mL (0.25% bupivacaine) <!-- .element: class="fragment" -->
+</textarea></section>
+<section data-markdown><textarea data-template>
+### Before you block
+- Document axillary nerve function: sensation over the lateral shoulder
+- Decide the goal: pain control or immobilization
+- Monitor 30 minutes, lipid emulsion available
+</textarea></section>
+<section data-markdown><textarea data-template>
+### Why not just do an interscalene?
+- Interscalene paralyzes the hemidiaphragm in nearly everyone
+- Matters in COPD, OSA, poor pulmonary reserve
+</textarea></section>
+<section data-markdown><textarea data-template>
+### Limits
+- Misses suprascapular and subscapular territory (superior capsule)
+- Evidence: case reports and small series only
+</textarea></section>
+<section data-markdown><textarea data-template>
+### Question for you
+Anterior shoulder dislocation. Is an interfascial plane block alone enough for the reduction?
+
+**Probably not.** It covers pain, not manipulation. ACEP advises an interscalene or a combined block for reduction.
+</textarea></section>
+</div></div>
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown.js"></script>
+<script>
+  // Portrait phones get a tall canvas so text stays readable.
+  const portrait = window.innerWidth < 700 && window.innerHeight > window.innerWidth;
+  Reveal.initialize({
+    hash: true, slideNumber: "c/t", progress: true, controls: true,
+    center: false, transition: "slide",
+    width: portrait ? 540 : 1000, height: portrait ? 960 : 720, margin: 0.06,
+    scrollActivationWidth: null,  // keep real slides (swipe) on phones
+    plugins: [ RevealMarkdown ]
+  });
+</script>
+</body>
+</html>

@@ -7,8 +7,11 @@ publish: true
 
 ## Topics
 
+- [[Interfascial Plane Block of Shoulder]]
 - [[Lower Extremity Venous Duplex Ultrasound]]
 - [[Pericapsular Nerve Group Block]]
+- [[Regional Anesthesia]]
+- [[Serratus Anterior Plane Block]]
 
 ## Tools
 

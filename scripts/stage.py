@@ -91,7 +91,12 @@ def strip_code(text: str) -> str:
     """Remove code blocks and URLs before the identifier scan.
     Digits inside URLs (PubMed IDs, DOIs, guideline IDs) are not patient data."""
     text = re.sub(r"```.*?```", "", text, flags=re.S)
-    return URL_RE.sub("URL", text)
+    text = URL_RE.sub("URL", text)
+    # File names inside [[links]] and ![[embeds]] (e.g. a downloaded GIF named
+    # with a date) are not patient data.
+    text = re.sub(r"!?\[\[[^\]]*\]\]", "LINK", text)
+    # DOIs written as text (doi:10.1097/aap.0b013e3182030648) are citations, not patient data.
+    return re.sub(r"(?i)\b(doi:\s*)?10\.\d{4,9}/\S+", "DOI", text)
 
 def unlink_unpublished(text: str, published: set) -> str:
     """Turn [[links]] to notes that are not published into plain text,
@@ -140,11 +145,22 @@ def main():
             if re.match(r"^[a-z]+://", target, re.I) or target.startswith("#"):
                 continue
             name = Path(target.replace("%20", " ")).name.lower()
-            cands = by_name.get(name) or by_name.get(name + ".md") or []
+            # A link with no extension means a note: prefer "<name>.md" over an
+            # infographic or image that happens to share the name.
+            if Path(name).suffix:
+                cands = by_name.get(name) or []
+            else:
+                cands = by_name.get(name + ".md") or by_name.get(name) or []
             if not cands:
                 warnings.append(f"{rel}: link/embed not found outside blocked folders: {target}")
                 continue
-            c = cands[0]
+            md = [x for x in cands if x.suffix.lower() == ".md"]
+            c = md[0] if md else cands[0]
+            if not Path(target).suffix and c.suffix.lower() != ".md":
+                # [[Adductor Canal Block]] with no note of that name only matches an
+                # infographic by filename. Treat it as an unpublished note, not an asset.
+                warnings.append(f"{rel}: links to unpublished note (shown as plain text): {target}")
+                continue
             if c.suffix.lower() == ".md":
                 if c.stem.lower() not in published_names:
                     # Excalidraw drawings: publish the exported image if one exists.

@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ED Nerve Block Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#f3f6f6; --surface:#ffffff; --ink:#15262d; --muted:#51656c; --line:#d3dcdd;
+  --accent:#c9771a; --accent-soft:#f6e6d1;
+  --rh:#b0605c; --sa:#5f8a4a; --ic:#7b67a8; --skin:#e7d6c8; --bone:#c9cfd1;
+  --warn:#9a3b2f; --ok:#2f6b4a;
+  --disp:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0f181b; --surface:#162327; --ink:#e3ecec; --muted:#9db0b4; --line:#2b3c41;
+    --accent:#e8993e; --accent-soft:#3a2a17;
+    --rh:#d0817c; --sa:#86b06f; --ic:#a391cf; --skin:#4a3d35; --bone:#6a7478;
+    --warn:#e0806f; --ok:#7cc79c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f181b; --surface:#162327; --ink:#e3ecec; --muted:#9db0b4; --line:#2b3c41;
+  --accent:#e8993e; --accent-soft:#3a2a17;
+  --rh:#d0817c; --sa:#86b06f; --ic:#a391cf; --skin:#4a3d35; --bone:#6a7478;
+  --warn:#e0806f; --ok:#7cc79c;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px;padding-block:28px 56px;display:grid;gap:36px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;letter-spacing:.01em}
+h2{font-size:1.7rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.3rem;font-weight:600}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header{display:grid;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:18px}
+header .lede{color:var(--muted);font-size:1.05rem}
+.tag{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:2px 7px;border-radius:3px;background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent)}
+section{display:grid;gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:14px;align-content:start}
+.fig{overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;max-width:100%}
+.caption{font-size:.85rem;color:var(--muted)}
+.inj-head{display:flex;gap:12px;align-items:center}
+.num{font-family:var(--disp);font-weight:700;font-size:1.4rem;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.n1{background:var(--rh)} .n2{background:var(--sa)}
+dl.spec{display:grid;grid-template-columns:minmax(96px,auto) 1fr;gap:6px 14px;margin:0;font-size:.95rem}
+dl.spec dt{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+dl.spec dd{margin:0}
+.big{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.num-cell{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl{overflow-x:auto}
+.status{font-family:var(--mono);font-size:.72rem;font-weight:600;padding:2px 6px;border-radius:3px;white-space:nowrap;border:1px solid currentColor}
+.s-ok{color:var(--ok)} .s-fix{color:var(--accent)} .s-na{color:var(--warn)}
+ul.plain{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.note{border-left:3px solid var(--accent);padding:6px 0 6px 12px;font-size:.93rem;color:var(--ink)}
+.calc{font-family:var(--mono);font-size:.85rem;background:var(--bg);border:1px dashed var(--line);border-radius:4px;padding:10px 12px;line-height:1.7;overflow-x:auto}
+footer{font-size:.85rem;color:var(--muted);display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+footer ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg text{font-family:var(--body)}
+
+.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.fit{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:start;font-size:.95rem}
+.fit b{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px;font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+</style>
+<div class="wrap">
+<header>
+  <span class="eyebrow">Regional anesthesia reference · emergency department</span>
+  <h1>ED Nerve Block Atlas</h1>
+  <p class="lede">Extremity, neck and shoulder blocks for common ED injuries. Each name links to a reference page with landmarks, sonoanatomy, positioning, volumes, coverage and sources.</p>
+  <div class="pill-row"><span class="tag">20 blocks</span><span class="tag">Linked reference pages</span><span class="tag">Rib fracture atlas linked</span></div>
+</header><section><h2>Pick a block by injury</h2><div class="panel"><div class="tbl"><table><thead><tr><th>Injury</th><th>Blocks</th><th>Note</th></tr></thead><tbody><tr><td>Hip fracture (neck, intertrochanteric)</td><td><a href="https://claude.ai/artifact/P4ama2GqgaDQS2tMK1ZyT1" target="_blank" rel="noopener">PENG</a>, <a href="https://claude.ai/artifact/Th198Z1JXXxsWdMvdnk1mr" target="_blank" rel="noopener">suprainguinal FI</a>, <a href="https://claude.ai/artifact/HQFJJJXwmpSb121N7oBFhA" target="_blank" rel="noopener">infrainguinal FI</a>, <a href="https://claude.ai/artifact/FAHzFGkMdCQuZfwjS8i4uY" target="_blank" rel="noopener">femoral</a></td><td>PENG spares the quadriceps. SIFI reaches the obturator more reliably</td></tr><tr><td>Femoral shaft fracture</td><td><a href="https://claude.ai/artifact/FAHzFGkMdCQuZfwjS8i4uY" target="_blank" rel="noopener">Femoral</a>, <a href="https://claude.ai/artifact/HQFJJJXwmpSb121N7oBFhA" target="_blank" rel="noopener">fascia iliaca</a></td><td>ED RCT: femoral gave more relief, fascia iliaca was faster</td></tr><tr><td>Knee pain, patella, tibial plateau</td><td><a href="https://claude.ai/artifact/MVs8euQx9A95wYXWsNUMtL" target="_blank" rel="noopener">Genicular</a>, <a href="https://claude.ai/artifact/Yc2MazqxxZUw9kbbuXvKyE" target="_blank" rel="noopener">adductor canal</a></td><td>Both are sensory or largely motor-sparing</td></tr><tr><td>Tibia, ankle fracture or dislocation</td><td><a href="https://claude.ai/artifact/8QjY5QaKA6988RFdsnG7dv" target="_blank" rel="noopener">Popliteal sciatic</a> + <a href="https://claude.ai/artifact/Yc2MazqxxZUw9kbbuXvKyE" target="_blank" rel="noopener">adductor canal</a></td><td>The saphenous block fills the medial gap</td></tr><tr><td>Sole, heel, calcaneus</td><td><a href="https://claude.ai/artifact/ShBCZkv2xcbb7ZH8nuKEry" target="_blank" rel="noopener">Posterior tibial</a></td><td>3–5 mL. Add sural for the lateral heel</td></tr><tr><td>Refractory sciatica</td><td><a href="https://claude.ai/artifact/WWWb47us4nAWmhpRmnPFHH" target="_blank" rel="noopener">Transgluteal sciatic</a></td><td>Foot drop and fall risk until it wears off</td></tr><tr><td>Shoulder dislocation</td><td><a href="https://claude.ai/artifact/P4M9JHVDsaT4LhwZTj5Vci" target="_blank" rel="noopener">Suprascapular (anterior)</a>, <a href="https://claude.ai/artifact/3QCooNhmNTA4c17df8cyku" target="_blank" rel="noopener">interscalene / superior trunk</a></td><td>Suprascapular spares the phrenic nerve</td></tr><tr><td>Shoulder pain, proximal humerus fracture</td><td><a href="https://claude.ai/artifact/RnrPrm9Bdq38HdkDwuF3xd" target="_blank" rel="noopener">Interfascial plane (IPB)</a></td><td>Axillary nerve only. Not reliable alone for reductions (ACEP)</td></tr><tr><td>Shoulder fracture or dislocation, diaphragm-sparing</td><td><a href="https://claude.ai/artifact/NggxLd57er5yDGNFv7CKJ4" target="_blank" rel="noopener">ITM</a></td><td>Suprascapular + axillary from behind, lateral position. 2 RCTs and a 4-patient ED series</td></tr><tr><td>Posterior shoulder pain (experimental)</td><td><a href="https://claude.ai/artifact/HaJ1dTbW2TiVQqfAKz311z" target="_blank" rel="noopener">SPENG</a></td><td>Suprascapular + axillary from behind, prone. Cadavers and 3 post-op patients only</td></tr><tr><td>Clavicle fracture</td><td><a href="https://claude.ai/artifact/HFQxFd4FaSdBtkAPN4t4PW" target="_blank" rel="noopener">Superficial cervical plexus</a></td><td>Can combine with an upper plexus block for surgery</td></tr><tr><td>Elbow, forearm, distal radius</td><td><a href="https://claude.ai/artifact/NK8CNm9qPY8VoYqKG9Ay2E" target="_blank" rel="noopener">Supraclavicular</a>, <a href="https://claude.ai/artifact/96BqF2JDP11owGkQfZR2S7" target="_blank" rel="noopener">infraclavicular</a>, <a href="https://claude.ai/artifact/W4H5aC9vBs4rbM6XS3rtqJ" target="_blank" rel="noopener">axillary</a></td><td>Axillary avoids pleura and phrenic</td></tr><tr><td>Hand and finger injuries</td><td><a href="https://claude.ai/artifact/12iq3ryUPGSSYNFLMvp5Ur" target="_blank" rel="noopener">Forearm blocks</a>, <a href="https://claude.ai/artifact/W4H5aC9vBs4rbM6XS3rtqJ" target="_blank" rel="noopener">axillary</a></td><td>Forearm blocks do not cover the wrist</td></tr><tr><td>Migraine, cluster headache</td><td><a href="https://claude.ai/artifact/Nx9FrfA1s3DQ6pTz6hEQWt" target="_blank" rel="noopener">Sphenopalatine ganglion</a></td><td>Topical, no needle. AHS 2025 rates evidence insufficient</td></tr><tr><td>Rib fractures</td><td><a href="https://claude.ai/artifact/8kRVCL6mw46PN3jJQoTFpx" target="_blank" rel="noopener">Rib Fracture Block Atlas</a></td><td>Separate atlas of 11 truncal blocks</td></tr></tbody></table></div></div></section><section><h2>Respiratory and motor effects</h2><div class="panel"><div class="tbl"><table><thead><tr><th>Block</th><th>Phrenic block</th><th>Pneumothorax</th><th>Motor effect</th><th>Typical volume</th></tr></thead><tbody><tr><td><a href="https://claude.ai/artifact/3QCooNhmNTA4c17df8cyku" target="_blank" rel="noopener">Interscalene</a></td><td>Nearly 100%</td><td>Reported, no rate given</td><td>Shoulder weakness</td><td>15–25 mL</td></tr><tr><td><a href="https://claude.ai/artifact/NK8CNm9qPY8VoYqKG9Ay2E" target="_blank" rel="noopener">Supraclavicular</a></td><td>50–67%</td><td>0.06% symptomatic (periclavicular)</td><td>Arm</td><td>25–40 mL</td></tr><tr><td><a href="https://claude.ai/artifact/96BqF2JDP11owGkQfZR2S7" target="_blank" rel="noopener">Infraclavicular</a></td><td>Rare</td><td>Lower than supraclavicular</td><td>Arm</td><td>20–40 mL</td></tr><tr><td><a href="https://claude.ai/artifact/W4H5aC9vBs4rbM6XS3rtqJ" target="_blank" rel="noopener">Axillary</a></td><td>None expected</td><td>None expected</td><td>Forearm, hand</td><td>20–27 mL</td></tr><tr><td><a href="https://claude.ai/artifact/P4M9JHVDsaT4LhwZTj5Vci" target="_blank" rel="noopener">Suprascapular (anterior)</a></td><td>Spared at about 4 mL</td><td>About 1% (posterior approach)</td><td>Rotator cuff</td><td>3–8 mL</td></tr><tr><td><a href="https://claude.ai/artifact/HFQxFd4FaSdBtkAPN4t4PW" target="_blank" rel="noopener">Superficial cervical plexus</a></td><td>1 of 27 (asymptomatic)</td><td>None</td><td>None</td><td>5–10 mL</td></tr><tr><td><a href="https://claude.ai/artifact/FAHzFGkMdCQuZfwjS8i4uY" target="_blank" rel="noopener">Femoral</a></td><td>—</td><td>—</td><td>Quadriceps: fall risk</td><td>15–20 mL</td></tr><tr><td><a href="https://claude.ai/artifact/HQFJJJXwmpSb121N7oBFhA" target="_blank" rel="noopener">Fascia iliaca</a></td><td>—</td><td>—</td><td>Quadriceps: fall risk</td><td>30 mL</td></tr><tr><td><a href="https://claude.ai/artifact/Th198Z1JXXxsWdMvdnk1mr" target="_blank" rel="noopener">Suprainguinal FI</a></td><td>—</td><td>—</td><td>Quadriceps: fall risk</td><td>30–40 mL</td></tr><tr><td><a href="https://claude.ai/artifact/P4ama2GqgaDQS2tMK1ZyT1" target="_blank" rel="noopener">PENG</a></td><td>—</td><td>—</td><td>Minimal if placed correctly</td><td>15–20 mL</td></tr><tr><td><a href="https://claude.ai/artifact/Yc2MazqxxZUw9kbbuXvKyE" target="_blank" rel="noopener">Adductor canal</a></td><td>—</td><td>—</td><td>Largely spared</td><td>10–15 mL</td></tr><tr><td><a href="https://claude.ai/artifact/MVs8euQx9A95wYXWsNUMtL" target="_blank" rel="noopener">Genicular</a></td><td>—</td><td>—</td><td>None</td><td>3 × 3–5 mL</td></tr><tr><td><a href="https://claude.ai/artifact/8QjY5QaKA6988RFdsnG7dv" target="_blank" rel="noopener">Popliteal sciatic</a></td><td>—</td><td>—</td><td>Foot drop</td><td>15–20 mL</td></tr><tr><td><a href="https://claude.ai/artifact/WWWb47us4nAWmhpRmnPFHH" target="_blank" rel="noopener">Transgluteal sciatic</a></td><td>—</td><td>—</td><td>Hamstrings, foot</td><td>10–20 mL</td></tr><tr><td><a href="https://claude.ai/artifact/ShBCZkv2xcbb7ZH8nuKEry" target="_blank" rel="noopener">Posterior tibial</a></td><td>—</td><td>—</td><td>Toe flexors</td><td>3–5 mL</td></tr><tr><td><a href="https://claude.ai/artifact/RnrPrm9Bdq38HdkDwuF3xd" target="_blank" rel="noopener">Interfascial plane (shoulder)</a></td><td>Spared by anatomy, not measured</td><td>—</td><td>Minimal</td><td>20 mL</td></tr><tr><td><a href="https://claude.ai/artifact/NggxLd57er5yDGNFv7CKJ4" target="_blank" rel="noopener">ITM</a></td><td>2.6% vs 90.2% with interscalene</td><td>None in RCT</td><td>Cuff and deltoid likely</td><td>20–25 mL</td></tr><tr><td><a href="https://claude.ai/artifact/HaJ1dTbW2TiVQqfAKz311z" target="_blank" rel="noopener">SPENG</a></td><td>Not measured; far from phrenic</td><td>—</td><td>Cuff and deltoid likely</td><td>20 mL</td></tr><tr><td><a href="https://claude.ai/artifact/Nx9FrfA1s3DQ6pTz6hEQWt" target="_blank" rel="noopener">Sphenopalatine ganglion</a></td><td>—</td><td>—</td><td>None</td><td>0.3–1 mL per side</td></tr><tr><td><a href="https://claude.ai/artifact/12iq3ryUPGSSYNFLMvp5Ur" target="_blank" rel="noopener">Forearm</a></td><td>—</td><td>—</td><td>Hand muscles</td><td>2–5 mL per nerve</td></tr></tbody></table></div><p class="caption">Phrenic and pneumothorax figures come from the linked pages. "None expected" and "—" mean the block is anatomically far from the phrenic nerve or pleura; these are not measured rates.</p></div></section><section class="grid2"><div class="panel"><h3>Before any block</h3><ul class="plain"><li>Calculate the total local anesthetic dose across all planned blocks. Common limits in these sources: bupivacaine 2 mg/kg, ropivacaine 3 mg/kg.</li><li>Have lipid emulsion and resuscitation equipment ready (ACEP, FCEP).</li><li>Document a neurovascular exam before the block.</li><li>Warn about falls with any block that weakens the quadriceps or foot.</li></ul></div><div class="panel"><h3>Not included</h3><ul class="plain"><li>Digital, hematoma, and wrist blocks. These are usually done by landmark.</li><li>Erector spinae and other truncal blocks are in the rib fracture atlas.</li><li>Lateral femoral cutaneous, obturator, sural and ankle ring blocks as standalone pages.</li></ul></div></section><footer><span class="eyebrow">Sources</span><ol><li>See each linked page for primary sources.</li></ol></footer>
+</div>
+
+</body></html>

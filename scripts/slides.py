@@ -189,6 +189,18 @@ TEMPLATE = """<!doctype html>
     padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
   }
   .topbar .t { opacity: 0.8; max-width: 60vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Landscape screens: a slide with an image and bullets goes side by side,
+     image left, bullets right, so tall images are not shrunk to a thumbnail. */
+  @media (min-aspect-ratio: 1/1) {
+    .reveal .slides section:has(> p > img):has(> ul) {
+      display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 1.2em; align-content: start;
+    }
+    .reveal .slides section:has(> p > img):has(> ul) > h3 { grid-column: 1 / -1; justify-self: start; }
+    .reveal .slides section:has(> p > img):has(> ul) > p:has(> img) { grid-column: 1; grid-row: 2 / span 3; margin: 0; }
+    .reveal .slides section:has(> p > img):has(> ul) > :not(h3):not(p:has(> img)) { grid-column: 2; }
+    .reveal .slides section:has(> p > img):has(> ul) img { max-height: 62vh; }
+  }
   @media (max-width: 640px) {
     .reveal { font-size: 30px; }
     .reveal img { max-height: 38vh; }
