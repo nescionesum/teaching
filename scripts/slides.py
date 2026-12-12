@@ -71,6 +71,23 @@ def find_teach(text: str):
     return None
 
 
+STEP_RE = re.compile(r"^\s*%%\s*step\s*%%\s*$", re.M | re.I)
+FRAG = ' <!-- .element: class="fragment" -->'
+
+
+def apply_steps(slide: str) -> str:
+    """A slide containing a line '%% step %%' (an Obsidian comment, hidden in reading
+    view) reveals its bullets and images one at a time instead of all at once."""
+    if not STEP_RE.search(slide):
+        return slide
+    out = []
+    for ln in STEP_RE.sub("", slide).splitlines():
+        if re.match(r"^\s*([-*+]|\d+\.)\s+\S", ln) or re.match(r"^\s*!\[", ln):
+            ln = ln.rstrip() + FRAG
+        out.append(ln)
+    return "\n".join(out)
+
+
 def split_slides(teach: str) -> list[str]:
     parts = re.split(r"^\s*---\s*$", teach, flags=re.M)
     return [p.strip() for p in parts if p.strip()]
@@ -81,9 +98,7 @@ def build_deck(note_path: Path, text: str, by_name: dict, out_root: Path, back_u
     if not t or not t["body"].strip():
         return None
     slides = split_slides(t["body"])
-    refs = section_after(text, REFS_RE)
-    if refs and refs.strip():
-        slides.append("### References\n\n" + refs.strip())
+    # References stay on the topic page only; no references slide in the deck.
 
     title = note_path.stem
     slug = slugify(title)
@@ -104,6 +119,9 @@ def build_deck(note_path: Path, text: str, by_name: dict, out_root: Path, back_u
     for s in slides:
         s = EMBED_RE.sub(embed, s)
         s = LINK_RE.sub(lambda m: (m.group(2) or m.group(1)).strip(), s)
+        # Citation markers like [1] or [1][2] mean nothing without a references slide.
+        s = re.sub(r"[ \t]?(?:\[\d+(?:\s*[,\-–]\s*\d+)*\](?!\())+", "", s)
+        s = apply_steps(s)
         s = s.replace("</textarea>", "&lt;/textarea&gt;")
         sections.append(
             '<section data-markdown><textarea data-template>\n' + s + '\n</textarea></section>'
@@ -151,7 +169,7 @@ TEMPLATE = """<!doctype html>
   .reveal strong { color: var(--accent2); }
   .reveal a { color: var(--accent); }
   .reveal img {
-    display: block; max-height: 48vh; max-width: 100%; margin: 0.4em 0;
+    display: block; max-height: 40vh; max-width: 100%; margin: 0.4em 0;
     border-radius: 12px; border: 1px solid var(--line); background: #fff;
   }
   .reveal table { border-collapse: collapse; font-size: 0.72em; width: 100%; margin: 0.3em 0; }

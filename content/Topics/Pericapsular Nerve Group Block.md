@@ -49,7 +49,7 @@ muscle. (C) Lateral cutaneous nerve of the thigh. 1, Lateral cutaneous nerve of 
 > ### What the PENG block numbs
 > - Articular branches of the **femoral, obturator and accessory obturator nerves**
 > - Together they supply the anterior hip capsule
-> - Aim: hip pain relief while *sparing* the quadriceps [1]
+> - Aim: hip pain relief while *sparing* the quadriceps
 >
 > ---
 >
@@ -71,6 +71,7 @@ muscle. (C) Lateral cutaneous nerve of the thigh. 1, Lateral cutaneous nerve of 
 > ---
 >
 > ### The target
+> ![[PENG - Oblique View Along Ramus.svg]]
 > - Fascial plane between the psoas tendon and the pubic ramus
 > - Needle in-plane, lateral to medial, to bone contact
 > - You can hydrodissect with saline first to confirm the plane
