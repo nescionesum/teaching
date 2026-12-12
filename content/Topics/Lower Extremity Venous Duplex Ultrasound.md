@@ -39,14 +39,19 @@ publish: "true"
 
 <a class="present-btn" href="https://nescionesum.github.io/teaching/static/slides/lower-extremity-venous-duplex-ultrasound/" data-router-ignore data-no-popover>&#9654; Present slides</a>
 
-> [!abstract]- Teaching slides (outline)
+> [!abstract]- Teaching slides
 > ### Is there a proximal DVT?
 > Two compression points at the bedside answer most of it.
+> 
 > - Common femoral vein at the saphenofemoral junction
 > - Popliteal vein down to the trifurcation
 >
 > ---
->
+> ### Why
+> Clots form where there is **non-laminar flow**
+> - Bifurcation points
+> 
+> ---
 > ### Where to put the probe
 > ![[Proximal Lower Extremity Venous Anatomy and Nomenclature.png]]
 > - Femoral: 1 to 2 cm above and below the saphenofemoral junction. You must see the saphenous vein.
@@ -54,9 +59,9 @@ publish: "true"
 >
 > ---
 >
-> ### The test is compression
+> ### The test is COMPRESSION
 > - Normal: the vein walls touch completely.
-> - Walls don't touch: push harder until the artery starts to deform.
+> - Walls don't touch: push harder **until the artery starts to deform**.
 > - Only call the vein noncompressible after the artery deforms.
 >
 > ---
@@ -99,7 +104,3 @@ publish: "true"
 > The CFV compresses fully, but you never saw the saphenous vein. Is the exam negative?
 >
 > **No.** You haven't confirmed you're at the junction, so the femoral half of the exam is incomplete.
-
-## References
-1. Crisp JG, et al. Ann Emerg Med. 2010. https://pubmed.ncbi.nlm.nih.gov/20864215/
-2. SCCM guidelines, 2015. https://www.guidelinecentral.com/guideline/25354/

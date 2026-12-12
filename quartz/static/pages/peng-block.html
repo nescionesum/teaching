@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>PENG Block</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#f3f6f6; --surface:#ffffff; --ink:#15262d; --muted:#51656c; --line:#d3dcdd;
+  --accent:#c9771a; --accent-soft:#f6e6d1;
+  --rh:#b0605c; --sa:#5f8a4a; --ic:#7b67a8; --skin:#e7d6c8; --bone:#c9cfd1;
+  --warn:#9a3b2f; --ok:#2f6b4a;
+  --disp:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0f181b; --surface:#162327; --ink:#e3ecec; --muted:#9db0b4; --line:#2b3c41;
+    --accent:#e8993e; --accent-soft:#3a2a17;
+    --rh:#d0817c; --sa:#86b06f; --ic:#a391cf; --skin:#4a3d35; --bone:#6a7478;
+    --warn:#e0806f; --ok:#7cc79c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f181b; --surface:#162327; --ink:#e3ecec; --muted:#9db0b4; --line:#2b3c41;
+  --accent:#e8993e; --accent-soft:#3a2a17;
+  --rh:#d0817c; --sa:#86b06f; --ic:#a391cf; --skin:#4a3d35; --bone:#6a7478;
+  --warn:#e0806f; --ok:#7cc79c;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px;padding-block:28px 56px;display:grid;gap:36px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;letter-spacing:.01em}
+h2{font-size:1.7rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.3rem;font-weight:600}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header{display:grid;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:18px}
+header .lede{color:var(--muted);font-size:1.05rem}
+.tag{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:2px 7px;border-radius:3px;background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent)}
+section{display:grid;gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:14px;align-content:start}
+.fig{overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;max-width:100%}
+.caption{font-size:.85rem;color:var(--muted)}
+.inj-head{display:flex;gap:12px;align-items:center}
+.num{font-family:var(--disp);font-weight:700;font-size:1.4rem;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.n1{background:var(--rh)} .n2{background:var(--sa)}
+dl.spec{display:grid;grid-template-columns:minmax(96px,auto) 1fr;gap:6px 14px;margin:0;font-size:.95rem}
+dl.spec dt{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+dl.spec dd{margin:0}
+.big{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.num-cell{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl{overflow-x:auto}
+.status{font-family:var(--mono);font-size:.72rem;font-weight:600;padding:2px 6px;border-radius:3px;white-space:nowrap;border:1px solid currentColor}
+.s-ok{color:var(--ok)} .s-fix{color:var(--accent)} .s-na{color:var(--warn)}
+ul.plain{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.note{border-left:3px solid var(--accent);padding:6px 0 6px 12px;font-size:.93rem;color:var(--ink)}
+.calc{font-family:var(--mono);font-size:.85rem;background:var(--bg);border:1px dashed var(--line);border-radius:4px;padding:10px 12px;line-height:1.7;overflow-x:auto}
+footer{font-size:.85rem;color:var(--muted);display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+footer ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg text{font-family:var(--body)}
+
+.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.fit{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:start;font-size:.95rem}
+.fit b{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px;font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+</style>
+<div class="wrap">
+<header>
+  <span class="eyebrow">Regional anesthesia reference · lower extremity</span>
+  <h1>PENG Block</h1>
+  <p class="lede">Pericapsular nerve group block. Local anesthetic goes onto the pubic ramus under the psoas tendon, where the articular branches of the femoral, obturator, and accessory obturator nerves supply the anterior hip capsule. It is designed to relieve hip pain while sparing the quadriceps.</p>
+  <div class="pill-row"><span class="tag">Girón-Arango 2018</span><span class="tag">Curvilinear probe</span><span class="tag">Supine</span><span class="tag">20 mL</span></div>
+</header><section><h2>Where on the hip</h2><div class="grid2"><div class="panel"><div class="fig"><svg viewBox="0 0 420 470" role="img" aria-label="Anterior hip with curvilinear probe over the AIIS and iliopubic eminence, parallel to the inguinal ligament"><path d="M20 30 L400 30 L400 250 Q330 330 320 460 L70 460 Q60 330 20 250 Z" fill="var(--skin)" stroke="var(--muted)" stroke-width="1.2"/><path d="M30 70 Q80 36 110 120" fill="none" stroke="var(--bone)" stroke-width="7" stroke-linecap="round"/><circle cx="190" cy="226" r="40" fill="none" stroke="var(--bone)" stroke-width="3" stroke-dasharray="5 4"/><path d="M160 240 L80 268" stroke="var(--bone)" stroke-width="10" stroke-linecap="round" opacity=".7"/><text x="64" y="292" font-size="10" fill="var(--muted)" text-anchor="start">greater trochanter</text><path d="M110 120 L300 470" stroke="var(--rh)" stroke-width="26" opacity=".18" stroke-linecap="round"/><text x="250" y="420" font-size="10.5" fill="var(--rh)" text-anchor="start">sartorius</text><line x1="110" y1="120" x2="330" y2="215" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="7 4"/><text x="300" y="196" font-size="10.5" fill="var(--ink)" text-anchor="end">inguinal ligament</text><path d="M222 182 L226 440" fill="none" stroke="#e2b93b" stroke-width="4" stroke-linecap="round" opacity="1"/><path d="M246 182 L250 440" fill="none" stroke="#c0392b" stroke-width="4" stroke-linecap="round" opacity="1"/><path d="M270 184 L274 440" fill="none" stroke="#3b6fb6" stroke-width="4" stroke-linecap="round" opacity="1"/><text x="222" y="452" font-size="10.5" fill="var(--ink)" text-anchor="middle" font-family="JetBrains Mono, monospace">N</text><text x="248" y="452" font-size="10.5" fill="var(--ink)" text-anchor="middle" font-family="JetBrains Mono, monospace">A</text><text x="273" y="452" font-size="10.5" fill="var(--ink)" text-anchor="middle" font-family="JetBrains Mono, monospace">V</text><circle cx="110" cy="120" r="4" fill="var(--ink)"/><text x="102" y="124" font-size="10.5" fill="var(--ink)" text-anchor="end">ASIS</text><circle cx="140" cy="172" r="4" fill="var(--ink)"/><text x="132" y="176" font-size="10.5" fill="var(--ink)" text-anchor="end">AIIS</text><circle cx="330" cy="215" r="4" fill="var(--ink)"/><text x="336" y="231" font-size="10.5" fill="var(--ink)" text-anchor="start">pubic tubercle</text><text x="30" y="22" font-size="10.5" fill="var(--muted)" text-anchor="start">◂ lateral</text><text x="392" y="22" font-size="10.5" fill="var(--muted)" text-anchor="end">medial ▸</text><text x="210" y="464" font-size="11" fill="var(--muted)" text-anchor="middle">Anterior right hip · schematic, not to scale</text><circle cx="205" cy="196" r="4" fill="var(--ink)"/><text x="213" y="190" font-size="10.5" fill="var(--ink)" text-anchor="start">iliopubic eminence</text><ellipse cx="172" cy="190" rx="50" ry="26" fill="var(--accent)" opacity=".18"/><g transform="rotate(113 172 186)"><rect x="162.0" y="151.0" width="20" height="70" rx="4" fill="var(--rh)" stroke="var(--ink)" stroke-width="1.2"/></g><line x1="90" y1="150" x2="190" y2="192" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><circle cx="90" cy="150" r="4" fill="var(--accent)"/><text x="40" y="144" font-size="11" fill="var(--accent)" text-anchor="start">skin entry</text><line x1="50" y1="340" x2="170" y2="196" stroke="var(--rh)" stroke-width="1.2"/><circle cx="50" cy="340" r="12" fill="var(--rh)"/><text x="50" y="345" text-anchor="middle" fill="#fff" font-weight="700" font-size="12.5">1</text><rect x="17" y="352" width="244" height="34" rx="4" fill="var(--surface)" opacity=".88"/><text x="22" y="366" font-size="12.5" fill="var(--ink)">Over AIIS and iliopubic eminence</text><text x="22" y="381" font-size="11.5" fill="var(--muted)">probe parallel to the inguinal ligament</text></svg></div><p class="caption">Start transverse over the AIIS, then rotate until the probe lies parallel to the pubic ramus and inguinal ligament.</p></div><div class="panel"><h3>Landmarks and technique</h3><dl class="spec"><dt>Probe</dt><dd>Low-frequency curvilinear (2–5 MHz). Linear in thin patients</dd><dt>View</dt><dd>AIIS laterally, iliopubic eminence medially, psoas tendon between them, femoral artery medial</dd><dt>Needle</dt><dd>80–100 mm, 20–22 G, in-plane lateral to medial, to bone contact</dd><dt>Target</dt><dd>Fascial plane between the psoas tendon and the pubic ramus / ilium</dd><dt>Tip</dt><dd>Hydrodissect with saline first to confirm the plane</dd></dl><div class="note">Radiating lateral thigh pain means the needle is near the lateral femoral cutaneous nerve. Reposition (ASRA).</div></div></div></section><section><h2>What you see on the screen</h2><div class="grid2"><div class="panel"><div class="inj-head"><span class="num n1">1</span><h3>Oblique view along the ramus</h3></div><div class="fig"><svg viewBox="0 0 400 250" role="img" aria-label="PENG: iliopsoas and psoas tendon resting on the pubic ramus between AIIS and iliopubic eminence, femoral artery medial, local anesthetic deep to tendon"><rect x="0" y="0" width="400" height="250" rx="6" fill="#0c0f10"/><rect x="0" y="0" width="400" height="20" fill="#3a3530"/><text x="8" y="14" font-size="10.5" fill="#d8cfc4" text-anchor="start">skin / subcutis</text><rect x="0" y="22" width="400" height="120" fill="#445a3a"/><text x="120" y="86.0" font-size="11" fill="#dff0d4" text-anchor="start" font-weight="600">iliopsoas</text><circle cx="330" cy="90" r="14" fill="#050505" stroke="#c0392b" stroke-width="2.4"/><text x="330" y="72" font-size="9.5" fill="#f3c9c4" text-anchor="middle">FA</text><ellipse cx="284" cy="104" rx="12" ry="7" fill="#8a8f93" stroke="#e6e6e6" stroke-width="1.4"/><circle cx="279.2" cy="101.9" r="1.6" fill="#2a2d30"/><circle cx="288.2" cy="102.2" r="1.6" fill="#2a2d30"/><circle cx="284.0" cy="106.5" r="1.6" fill="#2a2d30"/><circle cx="279.8" cy="106.1" r="1.6" fill="#2a2d30"/><circle cx="288.8" cy="106.1" r="1.6" fill="#2a2d30"/><path d="M0 170 L80 110 L130 150 L200 176 L270 160 L300 142 L400 180 L400 250 L0 250 Z" fill="#050606"/><path d="M0 170 L80 110 L130 150 L200 176 L270 160 L300 142 L400 180" fill="none" stroke="#f2f2f2" stroke-width="4"/><text x="80" y="102" font-size="10" fill="#cfd5d8" text-anchor="middle">AIIS</text><text x="300" y="134" font-size="10" fill="#cfd5d8" text-anchor="middle">IPE</text><ellipse cx="200" cy="152" rx="26" ry="9" fill="#dcdcdc"/><text x="200" y="138" font-size="9.5" fill="#e6e6e6" text-anchor="middle">psoas tendon</text><path d="M150 168 Q200.0 154 250 168 Q200.0 178 150 168 Z" fill="#e8993e" opacity=".85"/><line x1="4" y1="26" x2="165" y2="166" stroke="#e8993e" stroke-width="2.6"/><circle cx="165" cy="166" r="3" fill="#fff"/><text x="392" y="14" font-size="10" fill="#d8cfc4" text-anchor="end">lateral ◂ ▸ medial</text></svg></div><dl class="spec"><dt>Target</dt><dd>Under the psoas tendon, on bone</dd><dt>Volume</dt><dd><span class="big">15–20 mL</span></dd></dl></div></div><p class="caption">These are schematic sonograms drawn for this page, not published images.</p></section><section class="grid2"><div class="panel"><h2>Positioning</h2><ul class="plain"><li><b>Supine.</b></li><li>No need to move the injured hip.</li></ul></div><div class="panel"><h2>Drugs and volume</h2><div class="tbl"><table><thead><tr><th>Source</th><th>Volume</th><th>Agent</th></tr></thead><tbody><tr><td>ASRA 2023</td><td class="num-cell">15–20 mL</td><td>local anesthetic</td></tr><tr><td>ACEP 2021</td><td class="num-cell">20 mL</td><td>0.25% bupivacaine with epinephrine, or ropivacaine</td></tr></tbody></table></div><div class="calc">20 mL × 2.5 mg/mL = 50 mg bupivacaine<br>70 kg patient: 0.7 mg/kg. Leaves room for a lateral femoral cutaneous block if needed<br><span style="color:var(--muted)">Calculated here.</span></div></div></section><section><h2>Coverage</h2><div class="grid2"><div class="panel"><h3>Covered</h3><ul class="plain"><li>Articular branches of the femoral, obturator, and accessory obturator nerves (anterior hip capsule)</li></ul></div><div class="panel"><h3>Not covered</h3><ul class="plain"><li>Skin of the lateral thigh (lateral femoral cutaneous). Add an LFCN block for incisions</li><li>Fractures beyond the intertrochanteric line (ACEP)</li><li>Posterior capsule</li></ul></div></div></section><section class="grid2"><div class="panel"><h3>Safety</h3><ul class="plain"><li>Quadriceps weakness can occur if the injection goes into the iliacus instead of under the tendon (ACEP).</li><li>Deep needle near the femoral vessels. Use Doppler.</li></ul></div><div class="panel"><h3>Evidence and ED use</h3><ul class="plain"><li>ACEP: average pain reduction of about 7 points on a 10-point scale.</li><li>Indications: femoral neck, intertrochanteric, pubic ramus, and acetabular fractures, and hip dislocation (ACEP).</li><li>Possibly better than femoral blocks in elderly patients with atrophied muscle and unclear fascial planes (ACEP).</li><li>An ED step-by-step protocol was published in 2025.</li></ul></div></section><footer><span class="eyebrow">Sources</span><ol><li><a href="https://asra.com/news-publications/asra-newsletter/newsletter-item/asra-news/2023/08/01/how-i-do-it-pericapsular-nerve-group-(peng)-block" target="_blank" rel="noopener">ASRA News 2023: PENG Block</a></li><li><a href="https://www.acep.org/emultrasound/newsroom/apr2021/pericapsular-nerve-group-peng-block-for-patients-with-hip-or-pelvis-fractures-in-the-ed" target="_blank" rel="noopener">ACEP EMUS 2021: PENG Block for Hip or Pelvis Fractures in the ED</a></li><li>Saggar V, et al. PENG block in the ED for hip fractures: a clinical protocol. J Ultrasound 2025;28:757–63. <a href="https://doi.org/10.1007/s40477-025-00999-9" target="_blank" rel="noopener">doi:10.1007/s40477-025-00999-9</a> (via PubMed)</li></ol></footer>
+</div>
+
+</body></html>

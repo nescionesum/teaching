@@ -36,16 +36,51 @@ def quartz_slug(rel_path) -> str:
     return "/".join(re.sub(r"[?#%&'\"]", "", x).replace(" ", "-").lower() for x in parts)
 
 
+CALLOUT_TEACH_RE = re.compile(r"^>\s*\[!([\w-]+)\]([+-]?)[ \t]*(Teach[^\n]*)$", re.M | re.I)
+
+
+def find_teach(text: str):
+    """Locate the Teach section, written either as a heading ('# Teach' / '## Teach')
+    or as a callout ('> [!abstract]- Teaching slides'). Returns a dict with
+    start, end (character offsets in text), body (plain markdown), kind, or None."""
+    c = CALLOUT_TEACH_RE.search(text)
+    h = TEACH_RE.search(text)
+    if c and (not h or c.start() < h.start()):
+        end = c.end()
+        body_lines = []
+        rest = text[c.end():].split("\n")
+        consumed = 0
+        for i, ln in enumerate(rest):
+            if i == 0 and ln == "":
+                consumed += 1
+                continue
+            if ln.startswith(">"):
+                body_lines.append(re.sub(r"^> ?", "", ln))
+                consumed += 1
+            else:
+                break
+        end = c.end() + sum(len(x) + 1 for x in rest[:consumed])
+        return {"start": c.start(), "end": min(end, len(text)), "body": "\n".join(body_lines),
+                "kind": "callout", "ctype": c.group(1), "title": c.group(3).strip()}
+    if h:
+        level = len(h.group(1))
+        rest = text[h.end():]
+        e = re.search(r"^(#{1,%d}\s|#{1,3}\s+References\s*$)" % level, rest, re.M | re.I)
+        body = rest[: e.start()] if e else rest
+        return {"start": h.start(), "end": h.end() + len(body), "body": body, "kind": "heading"}
+    return None
+
+
 def split_slides(teach: str) -> list[str]:
     parts = re.split(r"^\s*---\s*$", teach, flags=re.M)
     return [p.strip() for p in parts if p.strip()]
 
 
 def build_deck(note_path: Path, text: str, by_name: dict, out_root: Path, back_url: str) -> str | None:
-    teach = section_after(text, TEACH_RE)
-    if not teach:
+    t = find_teach(text)
+    if not t or not t["body"].strip():
         return None
-    slides = split_slides(teach)
+    slides = split_slides(t["body"])
     refs = section_after(text, REFS_RE)
     if refs and refs.strip():
         slides.append("### References\n\n" + refs.strip())

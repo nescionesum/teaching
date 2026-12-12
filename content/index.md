@@ -8,6 +8,7 @@ publish: true
 ## Topics
 
 - [[Lower Extremity Venous Duplex Ultrasound]]
+- [[Pericapsular Nerve Group Block]]
 
 ## Tools
 

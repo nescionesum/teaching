@@ -57,20 +57,21 @@ def base_path() -> str:
     return ("/" + path.strip("/")) if path else ""
 
 def collapse_teach(text: str) -> str:
-    """On the topic page, turn the Teach section into a callout that starts closed.
+    """On the topic page, show the Teach section as a callout that starts closed.
+    Works whether the note writes it as a heading or already as a callout.
     The vault note is unchanged; the slide deck is built from the original text."""
-    m = re.search(r"^(#{1,2})\s+Teach\s*$", text, re.M | re.I)
-    if not m:
+    t = slidegen.find_teach(text)
+    if not t:
         return text
-    level = len(m.group(1))
-    rest = text[m.end():]
-    end = re.search(r"^(#{1,%d}\s|#{1,3}\s+References\s*$)" % level, rest, re.M | re.I)
-    body = rest[: end.start()] if end else rest
-    after = rest[end.start():] if end else ""
-    lines = body.strip("\n").splitlines()
+    if t["kind"] == "callout":
+        seg = text[t["start"]:t["end"]]
+        first, _, rest = seg.partition("\n")
+        first = f"> [!{t['ctype']}]- {t['title']}"
+        return text[: t["start"]] + first + "\n" + rest + text[t["end"]:]
+    lines = t["body"].strip("\n").splitlines()
     callout = "> [!abstract]- Teaching slides (outline)\n" + "\n".join(
         ("> " + ln) if ln.strip() else ">" for ln in lines)
-    return text[: m.start()] + callout + "\n\n" + after
+    return text[: t["start"]] + callout + "\n\n" + text[t["end"]:]
 
 
 def site_url() -> str:
@@ -125,6 +126,7 @@ def main():
                 notes.append((p, t))
 
     problems, assets, warnings = [], set(), []
+    html_pages = set()  # standalone HTML (infographics): published as their own pages
     published_names = {p.stem.lower() for p, _ in notes}
     for p, t in notes:
         rel = p.relative_to(vault)
@@ -153,18 +155,30 @@ def main():
                             break
                     else:
                         warnings.append(f"{rel}: links to unpublished note (shown as plain text): {c.stem}")
+            elif c.suffix.lower() in (".html", ".htm"):
+                html_pages.add(c)
             elif c.suffix.lower() in NEVER_PUBLISH_EXT:
                 warnings.append(f"{rel}: not publishing {c.suffix} file (source documents stay private): {c.name}")
             else:
                 assets.add(c)
 
-    for f in [p for p, _ in notes] + sorted(assets):
+    for h in sorted(html_pages):
+        raw = h.read_text(encoding="utf-8", errors="replace")
+        txt = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw, flags=re.S | re.I)
+        txt = strip_code(re.sub(r"<[^>]+>", " ", txt))
+        for rx, label in PHI_PATTERNS:
+            for m in rx.finditer(txt):
+                problems.append(f"{h.relative_to(vault)}: {label}: '{m.group(0)}'")
+
+    for f in [p for p, _ in notes] + sorted(assets) + sorted(html_pages):
         if any(blocked(part) for part in f.relative_to(vault).parts[:-1]):
             sys.exit(f"STOP: blocked path reached staging list: {f}")
 
     print(f"Published notes: {len(notes)}")
     for p, _ in notes:
         print("  +", p.relative_to(vault))
+    for h in sorted(html_pages):
+        print("  + page:", h.relative_to(vault))
     print(f"Assets: {len(assets)}")
     for a in sorted(assets):
         print("  +", a.relative_to(vault))
@@ -203,6 +217,38 @@ def main():
         shutil.rmtree(deck_root)
     deck_root.mkdir(parents=True)
     safe_index = {k: [c for c in v if c in assets or c.suffix.lower() != ".md"] for k, v in by_name.items()}
+    page_root = SITE / "quartz" / "static" / "pages"
+    if page_root.exists():
+        shutil.rmtree(page_root)
+    page_root.mkdir(parents=True)
+    page_urls = {}
+    for h in sorted(html_pages):
+        fname = slidegen.slugify(h.stem) + ".html"
+        shutil.copy2(h, page_root / fname)
+        page_urls[h.name.lower()] = f"{site_url()}/static/pages/{fname}"
+
+    def html_buttons(text: str) -> str:
+        def repl(m):
+            name = Path(m.group(1).strip()).name.lower()
+            url = page_urls.get(name)
+            if not url:
+                return m.group(0)
+            label = Path(m.group(1).strip()).stem
+            return (f'<a class="present-btn alt" href="{url}" data-router-ignore data-no-popover>'
+                    f'Open infographic: {label}</a>')
+        return re.sub(r"!?\[\[([^\]|#]+\.html?)(?:\|[^\]]*)?\]\]", repl, text, flags=re.I)
+
+    allowed_embeds = {a.name.lower() for a in assets} | {a.stem.lower() for a in assets}
+
+    def drop_unpublished_embeds(text: str, allowed: set) -> str:
+        """Remove ![[embeds]] of anything not being published (images in blocked
+        folders, blocks from unpublished notes), so the page shows no broken embeds."""
+        def repl(m):
+            target = m.group(1).strip()
+            nm = Path(target).name.lower()
+            return m.group(0) if (nm in allowed or Path(nm).stem in allowed) else ""
+        return re.sub(r"!\[\[([^\]|#^]+)(?:[#^][^\]|]*)?(?:\|[^\]]*)?\]\]", repl, text)
+
     for p, t in notes:
         rel = p.relative_to(vault)
         slug = slidegen.build_deck(p, t, safe_index, deck_root, back_url=f"{base}/{slidegen.quartz_slug(rel)}")
@@ -212,9 +258,13 @@ def main():
             # and data-router-ignore so Quartz's in-page navigation lets the browser load it.
             btn = (f'<a class="present-btn" href="{site_url()}/static/slides/{slug}/" '
                    f'data-router-ignore data-no-popover>&#9654; Present slides</a>\n\n')
-            out = re.sub(r"^(#{1,2}\s+Teach\s*)$", btn + r"\1", out, count=1, flags=re.M | re.I)
+            tt = slidegen.find_teach(out)
+            if tt:
+                out = out[: tt["start"]] + btn + out[tt["start"]:]
             print(f"  slides: {rel} -> /static/slides/{slug}/")
         out = collapse_teach(out)
+        out = html_buttons(out)
+        out = drop_unpublished_embeds(out, allowed_embeds)
         dest = content / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(out, encoding="utf-8")

@@ -138,3 +138,8 @@ a.present-btn {
   }
 }
 a.present-btn .external-icon { display: none; }
+a.present-btn.alt {
+  background: transparent;
+  color: var(--secondary) !important;
+  border: 2px solid var(--secondary);
+}
